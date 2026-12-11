@@ -46,6 +46,7 @@ window.I18N=(function(){
     faK:'¿Quién vende?',faH:'La familia <span class="it">Rivera.</span>',
     faL:'<li>Tierra de nuestra familia, cultivada por generaciones.</li><li>Lo vende la familia. Habla directamente con nosotros cuando quieras.</li><li>Camina el terreno con nosotros antes de decidir.</li><li>Trae a tu propio abogado.</li><li>Financiamiento familiar disponible.</li>',
     faC:'Delys Rivera, en el terreno',
+    byK:'Tu patio',byH:'Este podría ser tu <span class="it">patio.</span>',byP:'Descalzos en una quebrada cristalina de montaña, con quienes más quieres. Solo 4 lotes fundadores a precio de fundador. No esperes a que otro elija el tuyo.',byCta:'Reserva tu visita',
     rsK:'Lotes fundadores',rsH:'Solo 4 lotes <span class="it">fundadores.</span>',
     rsP:'Los primeros lotes, los más cercanos a la calle asfaltada, salen primero a precio de fundador. Únete a la lista de reserva y agendamos tu visita privada al terreno o una videollamada en vivo con nuestra familia.',
     rsNote:'Los números corresponden al master plan conceptual.',rsWa:'¿Prefieres escribirnos ya? WhatsApp',
