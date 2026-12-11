@@ -1,7 +1,7 @@
 /* ---------- i18n: English is read from the page, Spanish lives here ---------- */
 window.I18N=(function(){
   const ES={
-    nav1:'La tierra',nav2:'Aérea',nav3:'Master plan',nav4:'Vivir aquí',nav5:'Panamá',nav6:'La familia',navCta:'Agenda una visita',
+    nav1:'La tierra',nav2:'Aérea',nav3:'Master plan',nav4:'Vivir aquí',nav5:'Panamá',nav6:'La familia',nav7:'Recorrido 3D',navTour:'Tour 3D',navCta:'Agenda una visita',
     heroEyebrow:'Potrerillos Abajo · Chiriquí, Panamá',
     heroLead:'Treinta lotes a lo largo de un parque arbolado, bajo el Volcán Barú.',
     avH:'Volcán Barú',avS:'3,474 m · el pico más alto de Panamá',asH:'Y al sur, el mar.',asS:'El Pacífico, en el horizonte',fab:'Escríbenos',

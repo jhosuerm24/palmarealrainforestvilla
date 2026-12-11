@@ -93,7 +93,10 @@ html.nogate #gate{display:none}
 .more{color:var(--sand);text-decoration:none;font-size:17px;font-weight:500;white-space:nowrap}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 .more::after{content:" ›"}
-@media (max-width:900px){.nav ul{display:none}.nav{justify-content:space-between}.brand span{font-size:17px}}
+.nav ul a.navtour-d{color:var(--ivory);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px}
+.navtour{display:none;text-decoration:none;color:var(--ivory);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 11px;font-size:12.5px;white-space:nowrap}
+@media (max-width:900px){.nav ul{display:none}.nav{justify-content:space-between}.brand span{font-size:17px}.navtour{display:inline-flex}}
+@media (max-width:430px){.brand span{display:none}.nav-r{gap:6px}.nav-r .pill.sm{white-space:nowrap;font-size:12px;padding-inline:11px}.navtour{font-size:12px;padding:6px 10px}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:92svh;display:grid;place-items:end center;overflow:hidden;isolation:isolate}
@@ -313,11 +316,13 @@ footer p{max-width:90ch}
     <li><a href="#land" data-t="nav1">The land</a></li>
     <li><a href="#aerial" data-t="nav2">Aerial</a></li>
     <li><a href="#plan" data-t="nav3">Master plan</a></li>
+    <li><a class="navtour-d" href="/recorrido/" data-t="nav7">3D tour</a></li>
     <li><a href="#living" data-t="nav4">Living</a></li>
     <li><a href="#panama" data-t="nav5">Panama</a></li>
     <li><a href="#family" data-t="nav6">The family</a></li>
   </ul>
   <div class="nav-r">
+    <a class="navtour" href="/recorrido/" data-t="navTour">3D tour</a>
     <button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español">ES</button>
     <a class="pill sm" href="#reserve" data-t="navCta">Book a walk</a>
   </div>
