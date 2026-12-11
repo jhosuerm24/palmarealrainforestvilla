@@ -100,11 +100,11 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
 catch (e) { document.getElementById('load').textContent = 'Este dispositivo no pudo abrir la escena 3D (WebGL no disponible).'; throw e; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const FOG = 0xd6ebfb;
+const FOG = 0xf6d6ac;
 scene.background = new THREE.Color(FOG);
 scene.fog = new THREE.FogExp2(FOG, 0.003);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 6000);
@@ -312,10 +312,10 @@ function height(x, z, want) {
   return h;
 }
 
-/* ---------- mañana, 8 a. m.: sol del este a unos 28° de altura, luz blanca apenas cálida, entorno para reflejos, nubes y volcán Barú al norte ---------- */
-const hemi = new THREE.HemisphereLight(0xd6e4f5, 0x7d7462, 0.48); scene.add(hemi);
-const SUN_DIR = new THREE.Vector3(0.8, 0.47, 0.37).normalize();
-const sun = new THREE.DirectionalLight(0xfff3e2, 4.3); scene.add(sun, sun.target);
+/* ---------- hora dorada: sol bajo del este, luz cálida, cielo con resplandor, entorno para reflejos, nubes y volcán Barú al norte ---------- */
+const hemi = new THREE.HemisphereLight(0xcfd3e6, 0x8a6a48, 0.24); scene.add(hemi);
+const SUN_DIR = new THREE.Vector3(0.84, 0.3, 0.45).normalize();
+const sun = new THREE.DirectionalLight(0xffac62, 4.6); scene.add(sun, sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(MOBILE ? 2048 : 4096, MOBILE ? 2048 : 4096); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.45; sun.shadow.camera.near = 10; sun.shadow.camera.far = 1100;
 const shR = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize(), shU = new THREE.Vector3().crossVectors(SUN_DIR, shR).normalize();
 let shadowR = 0;
@@ -327,19 +327,19 @@ function shadowFocus(p, R) {
   sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 520); sun.target.updateMatrixWorld();
 }
 {
-  const g = new THREE.SphereGeometry(4500, 48, 24), P = g.attributes.position, cols = [], top = new THREE.Color(0x2b7de0), midc = new THREE.Color(0x7dbcf5), bot = new THREE.Color(FOG), glow = new THREE.Color(0xfff0d6), c = new THREE.Color(), v = new THREE.Vector3();
-  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).normalize(); const t = v.y; c.copy(bot).lerp(midc, smooth(0.0, 0.26, t)).lerp(top, smooth(0.18, 0.85, t)); c.lerp(glow, Math.min(1, 0.12 * (1 - smooth(0.0, 0.4, t)) + 0.8 * Math.pow(Math.max(0, v.dot(SUN_DIR)), 8))); cols.push(c.r * 1.3, c.g * 1.3, c.b * 1.36); }
+  const g = new THREE.SphereGeometry(4500, 48, 24), P = g.attributes.position, cols = [], top = new THREE.Color(0x5a86c2), midc = new THREE.Color(0xc3c6d6), bot = new THREE.Color(FOG), glow = new THREE.Color(0xffc27a), c = new THREE.Color(), v = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).normalize(); const t = v.y; c.copy(bot).lerp(midc, smooth(0.0, 0.26, t)).lerp(top, smooth(0.18, 0.85, t)); c.lerp(glow, Math.min(1, 0.35 * (1 - smooth(0.0, 0.5, t)) + 0.95 * Math.pow(Math.max(0, v.dot(SUN_DIR)), 4)) * (1 - smooth(0.45, 0.95, t))); cols.push(c.r * 1.12, c.g * 1.12, c.b * 1.12); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
   const dome = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   /* el mismo cielo, con el disco del sol, ilumina y se refleja en todas las superficies */
-  const es = new THREE.Scene(), sd = new THREE.Mesh(new THREE.SphereGeometry(250, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(34, 31, 26) })); sd.position.copy(SUN_DIR).multiplyScalar(4000); es.add(dome, sd);
-  dome.material.color.setRGB(0.7, 0.7, 0.7);                    /* ambiente más contenido para que las sombras tengan peso */
+  const es = new THREE.Scene(), sd = new THREE.Mesh(new THREE.SphereGeometry(250, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(42, 29, 15) })); sd.position.copy(SUN_DIR).multiplyScalar(4000); es.add(dome, sd);
+  dome.material.color.setRGB(0.56, 0.54, 0.54);                    /* ambiente más contenido para que las sombras tengan peso */
   const pm = new THREE.PMREMGenerator(renderer); envTex = pm.fromScene(es, 0, 1, 20000).texture; pm.dispose(); scene.environment = envTex; dome.material.color.setRGB(1, 1, 1); scene.add(dome);
   const cl = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: cloudT, color: 0xffffff, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide }));
-  cl.material.color.setRGB(1.9, 1.9, 1.9); cl.position.y = 1300; cl.renderOrder = 1; scene.add(cl);
+  cl.material.color.setRGB(1.6, 1.42, 1.2); cl.position.y = 1300; cl.renderOrder = 1; scene.add(cl);
   if (TREES) {                       /* foto real del macizo del Barú tomada con el dron del proyecto */
     const bt = TL.load('assets/baru.webp'); bt.colorSpace = THREE.SRGBColorSpace; bt.anisotropy = 8;
-    const bw = 5800, bh = bw * 333 / 2048, bm = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: bt, color: 0xfff6ec, transparent: true, depthWrite: false, fog: false }));
+    const bw = 5800, bh = bw * 333 / 2048, bm = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: bt, color: 0xffe2c4, transparent: true, depthWrite: false, fog: false }));
     bm.position.set(0, bh / 2 - 70, -3500); scene.add(bm);
   } else { const vol = new THREE.Mesh(new THREE.ConeGeometry(1500, 620, 7, 1), new THREE.MeshBasicMaterial({ color: 0x9db4cf, fog: false })); vol.position.set(-500, 250, -3300); vol.scale.set(1.5, 1, 0.6); scene.add(vol); }
 }
@@ -769,7 +769,7 @@ sauna.updateMatrixWorld(true);
 
 /* ---------- agua: río esmeralda, quebrada y piscina ---------- */
 const waterU = { uTime: { value: 0 }, uShallow: { value: new THREE.Color(0x58dcb4) }, uDeep: { value: new THREE.Color(0x008a66) },
-  uSky: { value: new THREE.Color(0xbfe0e0) }, uFog: { value: new THREE.Color(FOG) }, uFogD: { value: 0.003 } };
+  uSky: { value: new THREE.Color(0xe6cfa2) }, uFog: { value: new THREE.Color(FOG) }, uFogD: { value: 0.003 } };
 const waterMat = () => new THREE.ShaderMaterial({
   uniforms: waterU, transparent: true, depthWrite: false, side: THREE.DoubleSide,
   vertexShader: `attribute float depth; varying float vDepth; varying vec3 vW;
@@ -1042,7 +1042,7 @@ function setMode(m) {
   walkctl.style.display = moving() ? 'flex' : 'none'; hint.textContent = HINTS[m];
   joyEl.style.display = m === 'free' && MOBILE ? 'block' : 'none'; if (m === 'free') FP.y = null;
   camera.fov = m === 'sauna' ? 62 : 60; camera.updateProjectionMatrix();
-  scene.fog.density = waterU.uFogD.value = m === 'aerial' ? 0.0005 : 0.0016; if (nearCanopy) nearCanopy.visible = m !== 'aerial';
+  scene.fog.density = waterU.uFogD.value = m === 'aerial' ? 0.0006 : 0.0022; if (nearCanopy) nearCanopy.visible = m !== 'aerial';
   if (m === 'aerial') { camera.position.copy(AERIAL_POS); orbit.update(); }
   if (moving()) { if (prog[m] >= 1) prog[m] = 0; setPlaying(!reduce); } else setPlaying(false);
 }
