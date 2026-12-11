@@ -122,7 +122,10 @@ section{position:relative}
 .sub{font-size:clamp(19px,1.7vw,23px);line-height:1.38;color:var(--mist);max-width:40ch;margin-top:20px;font-weight:500;letter-spacing:-.016em}
 
 /* ---------- Statement ---------- */
-.statement{padding:clamp(110px,16vw,220px) 0 clamp(80px,10vw,140px)}
+.statement{padding:clamp(110px,16vw,220px) 0 clamp(40px,5vw,70px)}
+.film{padding:0 0 clamp(70px,9vw,130px)}
+.film-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .statement p{font-size:clamp(32px,4.6vw,62px);line-height:1.1;font-weight:600;letter-spacing:-.032em;max-width:20ch}
 .statement .w{opacity:.26;transition:opacity .15s linear}
 .statement .w.hl{color:var(--sand)}
@@ -348,6 +351,14 @@ footer p{max-width:90ch}
   <div class="wrap">
     <div class="kicker" data-t="landKicker">The land</div>
     <p id="statement"></p>
+  </div>
+</section>
+
+<section class="film" id="film" aria-label="Project film">
+  <div class="wrap">
+    <div class="film-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/Qv3Vt57lvyI?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Palma Real Rainforest Villa" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
