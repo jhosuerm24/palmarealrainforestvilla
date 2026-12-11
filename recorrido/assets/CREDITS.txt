@@ -1,0 +1,46 @@
+CREDITS_int (integrador de interiores)
+- furn_kitchen.glb, furn_living.glb, furn_bedroom.glb, furn_bath.glb: modelados por el equipo del proyecto (furn/parts, Blender), copiados sin cambios desde /home/claude/furn/out/. Sin recursos ajenos.
+- Texturas de madera, tela, alfombra, cuarzo, acero, ratán, cuero y porcelanato: generadas por código en el navegador (chunks/furn.js y chunks/houses.js). Sin recursos ajenos.
+Palmeras (dueño: palms) — recursos usados
+==========================================
+Todos los recursos de las palmeras son propios, hechos para este proyecto (sin texturas ni modelos de terceros):
+- palms.glb: geometría procedimental generada en Blender 5.3 (bpy) con /home/claude/assets/palms/palms_build.py y palms_geo.py.
+- palms_leaf.webp: atlas propio; folíolos dibujados con numpy (palms_tex.py) y tarjetas de media fronda horneadas en Cycles
+  desde geometría real de folíolos (palms_bake.py).
+- palms_plants.glb / palms_plants.webp: heliconia, crotón e ixora propios (palms_plants.py; hojas y flores dibujadas con numpy, geometría en Blender).
+- palms_bark_r.jpg / palms_bark_r_n.jpg / palms_bark_c.jpg / palms_bark_c_n.jpg: corteza procedimental propia (numpy, palms_tex.py).
+
+Herramientas (no se distribuyen con el sitio):
+- glTF-Transform CLI 4.x (compresión meshopt del GLB) — https://github.com/donmccurdy/glTF-Transform — licencia MIT.
+En el navegador se usa MeshoptDecoder, que ya viene con three.js (three/examples/jsm/libs/meshopt_decoder.module.js, MIT).
+Materiales PBR del recorrido (archivos assets/pbr_<material>_{c,n,r}.jpg: color sRGB, normales OpenGL, ORM R=oclusión G/B=rugosidad).
+Todas las fuentes ajenas son CC0 1.0 (dominio público, sin atribución obligatoria). Se bajaron de copias en GitHub (raw.githubusercontent.com) y se
+comprobó el SHA-256 de cada archivo contra el MANIFEST.tsv del espejo, que registra la URL original. Fueron reprocesadas (tono, contraste, juntas,
+ruido periódico) por /home/claude/assets/pbr_src/make_pbr.py.
+
+estuco      Poly Haven "White Stucco"        https://polyhaven.com/a/white_stucco         copia: https://github.com/zuujis-cc0/polyhaven-textures-concrete-3/tree/main/white_stucco/1k   CC0
+piedra laja Poly Haven "Rustic Stone Wall 02" https://polyhaven.com/a/rustic_stone_wall_02 copia: https://github.com/zuujis-cc0/polyhaven-textures-stone-4/tree/main/rustic_stone_wall_02/1k  CC0
+vigas       Poly Haven "Dark Wood"           https://polyhaven.com/a/dark_wood            copia: https://github.com/zuujis-cc0/polyhaven-textures-wood/tree/main/dark_wood/1k   CC0
+tablones    Poly Haven "Wood Floor Deck"     https://polyhaven.com/a/wood_floor_deck      copia: https://github.com/zuujis-cc0/polyhaven-textures-wood-3/tree/main/wood_floor_deck/1k   CC0
+acera       Poly Haven "Brushed Concrete 03" https://polyhaven.com/a/brushed_concrete_03  copia: https://github.com/zuujis-cc0/polyhaven-textures-concrete/tree/main/brushed_concrete_03/1k   CC0 (juntas cada 1.5 m y borde allanado: propios)
+adoquín     Poly Haven "Concrete Pavers 02"  https://polyhaven.com/a/concrete_pavers_02   copia: https://github.com/zuujis-cc0/polyhaven-textures-brick-and-block-2/tree/main/concrete_pavers_02/1k   CC0
+piedrita    Poly Haven "Gravel Floor 02"     https://polyhaven.com/a/gravel_floor_02      copia: https://github.com/zuujis-cc0/polyhaven-textures-ground-and-terrain-2/tree/main/gravel_floor_02/1k   CC0
+arena       Poly Haven "Dense Sand"          https://polyhaven.com/a/dense_sand           copia: https://github.com/zuujis-cc0/polyhaven-textures-ground-and-terrain/tree/main/dense_sand/1k   CC0
+asfalto     ambientCG "Asphalt 015"          https://ambientcg.com/view?id=Asphalt015     copia: https://github.com/zuujis-cc0/ambientcg-materials-asphalt/tree/main/Asphalt015/1K-JPG   CC0
+teja asfáltica: hecha por el equipo (procedimental, numpy), sin fuentes ajenas.
+Recursos ajenos usados por el agente "sky" (cielo, nubes y luz)
+
+1) Cielo: HDRI "Industrial Sunset (Pure Sky)" de Poly Haven (archivo industrial_sunset_puresky_4k.hdr, 4096x2048 Radiance RGBE).
+   Licencia: CC0 1.0 (dominio público). Todos los recursos de Poly Haven son CC0.
+   Página original: https://polyhaven.com/a/industrial_sunset_puresky (no se pudo abrir desde aquí: polyhaven.com está bloqueado)
+   Descarga real (copia idéntica dentro de un repositorio público de GitHub):
+     https://raw.githubusercontent.com/StayAtHomeDev-Git/FPS-Godot-Basic-Setup/main/textures/industrial_sunset_puresky_4k.hdr
+     sha256 c9fdbde395195c112bffeef8e89842677ed3f9f798477ec01baf170608051cd6, 16 409 672 bytes
+   Nota: la ruta sugerida seankain/gdpyr/Textures/industrial_sunset_puresky_4k.hdr (main y master) no contiene el HDR,
+   sino una página HTML de GitHub guardada por error que apunta al repositorio de arriba.
+
+   Derivados hechos por mí (mismo CC0):
+     sky_bg.jpg     4096x1024, hemisferio superior, para escritorio
+     sky_bg_2k.jpg  2048x512, para teléfonos
+   Proceso: se quitó el núcleo del sol, se deformó solo la franja baja (sol de 4.15° a 12° de altura), se reinsertó el sol
+   sin estirar, y el HDR se guardó en 8 bits como e = sqrt(x / (1 + x)) (el shader lo decodifica).
