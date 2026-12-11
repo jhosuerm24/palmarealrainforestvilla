@@ -1,6 +1,15 @@
+Recursos de la ronda 80_agua (piscina y agua). Todo lo ajeno es CC0 1.0 (dominio público).
+roca       Poly Haven "Rock Boulder Dry"   https://polyhaven.com/a/rock_boulder_dry   copia: https://raw.githubusercontent.com/zuujis-cc0/polyhaven-textures-stone-3/main/rock_boulder_dry/1k/ (diff, nor_gl, arm)  CC0  -> assets/agua_rock_c/n/r.jpg
+coronación Poly Haven "Gravel Concrete"    https://polyhaven.com/a/gravel_concrete    copia: https://raw.githubusercontent.com/zuujis-cc0/polyhaven-textures-concrete-2/main/gravel_concrete/1k/ (diff, nor_gl, ao, rough)  CC0  -> assets/agua_cope_c/n/r.jpg (color aclarado y desaturado; ORM armado con ao + rough)
+arena del fondo: reutiliza en solo lectura assets/pbr_sand_* de la ronda pbr (Poly Haven "Dense Sand", CC0; ver CREDITS_pbr.txt).
+Propios (generados con /home/claude/plan/agua_tools/mkassets.py): agua_wave_n.jpg (normales de oleaje, ruido espectral), agua_fab_n.jpg (tejido de lona).
 CREDITS_int (integrador de interiores)
 - furn_kitchen.glb, furn_living.glb, furn_bedroom.glb, furn_bath.glb: modelados por el equipo del proyecto (furn/parts, Blender), copiados sin cambios desde /home/claude/furn/out/. Sin recursos ajenos.
 - Texturas de madera, tela, alfombra, cuarzo, acero, ratán, cuero y porcelanato: generadas por código en el navegador (chunks/furn.js y chunks/houses.js). Sin recursos ajenos.
+Jardín (jardin) — todos los recursos son propios, generados por script; no hay recursos ajenos.
+- jardin_plants.webp: atlas dibujado con numpy/PIL (/home/claude/assets/jardin/jardin_tex.py)
+- jardin_mulch.jpg: mulch dibujado con PIL (mismo script)
+- jardin_plants.glb: geometría procedimental (/home/claude/assets/jardin/jardin_plants.py, Blender como módulo; helpers de palms_geo.py del agente palms), comprimido con gltf-transform meshopt
 Palmeras (dueño: palms) — recursos usados
 ==========================================
 Todos los recursos de las palmeras son propios, hechos para este proyecto (sin texturas ni modelos de terceros):
